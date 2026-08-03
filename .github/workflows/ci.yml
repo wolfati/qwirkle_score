@@ -50,14 +50,48 @@ jobs:
             app/build/test-results/
           if-no-files-found: ignore
           retention-days: 14
-      - name: Upload debug APK
-        if: success()
-        uses: actions/upload-artifact@v4
+
+  publish-apk:
+    name: Publish directly downloadable APK
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
-          name: qwirkle-score-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 14
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      - name: Build installable APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --build-cache --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk qwirkle-score-debug.apk
+      - name: Publish APK as continuous prerelease asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view continuous >/dev/null 2>&1; then
+            gh release upload continuous qwirkle-score-debug.apk --clobber
+            gh release edit continuous \
+              --title "Qwirkle Score – continuous debug" \
+              --notes "Automatikus, aláíratlan debug APK a main ágról. Commit: $GITHUB_SHA" \
+              --prerelease \
+              --latest=false
+          else
+            gh release create continuous qwirkle-score-debug.apk \
+              --target "$GITHUB_SHA" \
+              --title "Qwirkle Score – continuous debug" \
+              --notes "Automatikus, aláíratlan debug APK a main ágról. Commit: $GITHUB_SHA" \
+              --prerelease \
+              --latest=false
+          fi
 
   backend:
     name: Backend tests and container

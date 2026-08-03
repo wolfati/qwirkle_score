@@ -81,7 +81,8 @@ Az API a `http://localhost:8080`, a health check a `http://localhost:8080/actuat
 
 A `.github/workflows/ci.yml` minden pull requestnél, a `main` ágra történő pushnál és kézi indításkor fut.
 
-- Android: unit teszt, lint, debug APK build és 14 napos artifact.
+- Android: unit teszt, lint és debug APK build.
+- A `main` sikeres buildje a `continuous` prerelease-ben közvetlenül letölthető, telepíthető `qwirkle-score-debug.apk` fájlt frissíti: [APK letöltése](https://github.com/wolfati/qwirkle_score/releases/download/continuous/qwirkle-score-debug.apk).
 - Backend: Gradle-alapú unit/integrációs teszt, Flyway-validáció, Docker Compose-validáció és image build.
 - A Gradle dependency- és build cache az Android- és backend-jobban is engedélyezett.
 - A BGG-tesztek mockolt XML-t használnak. Az opcionális kézi smoke checkhez `BGG_APPLICATION_TOKEN` repository secret adható meg.
