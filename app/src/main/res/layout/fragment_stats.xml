@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/statistics" android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium" android:textStyle="bold" />
+        <TextView android:id="@+id/results" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Material3.TitleLarge" android:layout_marginVertical="12dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/score_types" android:textAppearance="@style/TextAppearance.Material3.TitleMedium" android:textStyle="bold" />
+        <TextView android:id="@+id/components" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:layout_marginBottom="12dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/progress" android:textAppearance="@style/TextAppearance.Material3.TitleMedium" android:textStyle="bold" />
+        <hu.afi.qwirklescore.ui.ScoreChartView android:id="@+id/chart" android:layout_width="match_parent" android:layout_height="280dp" android:contentDescription="@string/progress" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/back" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/back" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/share" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/share" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/bgg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/open_bgg" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

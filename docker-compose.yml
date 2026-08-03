@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: qwirklescore
+      POSTGRES_USER: ${DATABASE_USER:-qwirkle}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-qwirkle}
+    ports:
+      - "5432:5432"
+    volumes:
+      - qwirkle_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d qwirklescore"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  server:
+    build: ./server
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/qwirklescore
+      DATABASE_USER: ${DATABASE_USER:-qwirkle}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-qwirkle}
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-before-production-123456}
+      BGG_APPLICATION_TOKEN: ${BGG_APPLICATION_TOKEN:-}
+    ports:
+      - "8080:8080"
+volumes:
+  qwirkle_pgdata:

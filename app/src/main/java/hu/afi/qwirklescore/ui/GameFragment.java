@@ -1,0 +1,51 @@
+package hu.afi.qwirklescore.ui;
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.fragment.app.Fragment;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import hu.afi.qwirklescore.MainActivity;
+import hu.afi.qwirklescore.R;
+import hu.afi.qwirklescore.data.GameDetails;
+import hu.afi.qwirklescore.data.GameRepository;
+import hu.afi.qwirklescore.databinding.FragmentGameBinding;
+import hu.afi.qwirklescore.scoring.ScoreRules;
+
+public class GameFragment extends Fragment {
+    private static final String GAME_ID = "gameId";
+    private FragmentGameBinding binding;
+    private final List<Integer> pending = new ArrayList<>();
+    private GameRepository repository; private String gameId; private GameDetails game;
+    public static GameFragment newInstance(String id) { GameFragment f = new GameFragment(); Bundle b = new Bundle(); b.putString(GAME_ID, id); f.setArguments(b); return f; }
+    @Nullable @Override public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle state) {
+        binding = FragmentGameBinding.inflate(inflater, container, false); repository = new GameRepository(requireContext()); gameId = requireArguments().getString(GAME_ID);
+        int[] ids = {R.id.score1, R.id.score2, R.id.score3, R.id.score4, R.id.score5, R.id.score12};
+        int[] values = {1, 2, 3, 4, 5, 12};
+        for (int i = 0; i < ids.length; i++) { final int value = values[i]; binding.getRoot().findViewById(ids[i]).setOnClickListener(v -> { pending.add(value); renderPending(); }); }
+        binding.undo.setOnClickListener(v -> { if (!pending.isEmpty()) pending.remove(pending.size() - 1); renderPending(); });
+        binding.pass.setOnClickListener(v -> { pending.clear(); pending.add(0); save(false); });
+        binding.confirm.setOnClickListener(v -> save(false));
+        binding.finish.setOnClickListener(v -> new AlertDialog.Builder(requireContext()).setMessage(R.string.finish_bonus)
+                .setNegativeButton(R.string.cancel, null).setPositiveButton(R.string.finish_bonus, (d, w) -> save(true)).show());
+        binding.home.setOnClickListener(v -> ((MainActivity) requireActivity()).showHome());
+        binding.scoreboard.setOnClickListener(v -> ((MainActivity) requireActivity()).showScoreboard(gameId));
+        refresh(); return binding.getRoot();
+    }
+    private void refresh() {
+        game = repository.get(gameId); if (game == null) { ((MainActivity) requireActivity()).showHome(); return; }
+        if (!GameRepository.ACTIVE.equals(game.game.status)) { ((MainActivity) requireActivity()).showStats(gameId); return; }
+        binding.round.setText(getString(R.string.round_format, game.game.roundNumber));
+        binding.player.setText(game.players.get(game.game.currentPlayerIndex).name); renderPending();
+    }
+    private void renderPending() { binding.expression.setText(ScoreRules.expression(pending)); binding.score.setText(String.valueOf(ScoreRules.total(pending))); binding.undo.setEnabled(!pending.isEmpty()); }
+    private void save(boolean finish) { repository.addTurn(gameId, new ArrayList<>(pending), finish); pending.clear(); if (finish) ((MainActivity) requireActivity()).showStats(gameId); else refresh(); }
+}

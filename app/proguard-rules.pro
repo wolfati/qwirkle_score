@@ -1,0 +1,2 @@
+-keepattributes Signature
+-keep class hu.afi.qwirklescore.data.** { *; }

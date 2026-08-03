@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tile_blue">#1565C0</color>
+    <color name="tile_green">#2E7D32</color>
+    <color name="tile_orange">#EF6C00</color>
+    <color name="tile_red">#C62828</color>
+    <color name="tile_purple">#6A1B9A</color>
+    <color name="tile_yellow">#F9A825</color>
+    <color name="surface_light">#FFFDF8</color>
+    <color name="surface_dark">#15130F</color>
+</resources>

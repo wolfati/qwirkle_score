@@ -1,0 +1,26 @@
+spring:
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/qwirklescore}
+    username: ${DATABASE_USER:qwirkle}
+    password: ${DATABASE_PASSWORD:qwirkle}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+server:
+  forward-headers-strategy: framework
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-development-secret-before-production-12345}
+    access-minutes: 15
+  bgg:
+    application-token: ${BGG_APPLICATION_TOKEN:}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
