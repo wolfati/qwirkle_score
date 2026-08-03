@@ -1,10 +1,8 @@
 # Qwirkle Score
 
-![CI](https://github.com/OWNER/REPOSITORY/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/wolfati/qwirkle_score/actions/workflows/ci.yml/badge.svg)
 
 Offline-first, nem hivatalos Qwirkle-pontozó Androidra. A kliens natív Java és XML Views alapú, a választható többkészülékes szinkront Java Spring Boot és PostgreSQL szolgálja ki.
-
-> A badge-ben az `OWNER/REPOSITORY` részt a GitHub repository létrehozása után cseréld annak tényleges útvonalára.
 
 ## Funkciók
 
@@ -53,9 +51,7 @@ Hozz létre egy legalább 32 bájtos titkot, majd buildeld és indítsd a konté
 ```powershell
 $env:JWT_SECRET='csereld-le-egy-hosszu-veletlen-eles-titokra-123456'
 $env:BGG_APPLICATION_TOKEN='a-jovahagyott-bgg-token'
-Set-Location server
-.\mvnw.cmd verify
-Set-Location ..
+.\gradlew.bat :server:clean :server:test :server:bootJar --build-cache
 docker compose up --build
 ```
 
@@ -86,7 +82,8 @@ Az API a `http://localhost:8080`, a health check a `http://localhost:8080/actuat
 A `.github/workflows/ci.yml` minden pull requestnél, a `main` ágra történő pushnál és kézi indításkor fut.
 
 - Android: unit teszt, lint, debug APK build és 14 napos artifact.
-- Backend: unit/integrációs teszt, Flyway-validáció, Docker Compose-validáció és image build.
+- Backend: Gradle-alapú unit/integrációs teszt, Flyway-validáció, Docker Compose-validáció és image build.
+- A Gradle dependency- és build cache az Android- és backend-jobban is engedélyezett.
 - A BGG-tesztek mockolt XML-t használnak. Az opcionális kézi smoke checkhez `BGG_APPLICATION_TOKEN` repository secret adható meg.
 
 ## Védjegy és BGG

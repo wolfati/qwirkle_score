@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "QwirkleScore"
-include ':app'
+include ':app', ':server'

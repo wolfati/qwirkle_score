@@ -31,10 +31,14 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: false
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          cache-cleanup: always
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
       - name: Test, lint and assemble
-        run: ./gradlew testDebugUnitTest lintDebug assembleDebug --stacktrace
+        run: ./gradlew testDebugUnitTest lintDebug assembleDebug --build-cache --stacktrace
       - name: Upload Android reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -65,13 +69,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: maven
-          cache-dependency-path: server/pom.xml
-      - name: Make Maven wrapper executable
-        run: chmod +x server/mvnw
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: false
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          cache-cleanup: always
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
       - name: Test, verify migrations and package
-        working-directory: server
-        run: ./mvnw --batch-mode verify
+        run: ./gradlew :server:clean :server:test :server:bootJar --build-cache --stacktrace
       - name: Validate Compose configuration
         run: docker compose config --quiet
       - name: Build server image
@@ -82,8 +88,8 @@ jobs:
         with:
           name: backend-reports
           path: |
-            server/target/surefire-reports/
-            server/target/failsafe-reports/
+            server/build/reports/tests/
+            server/build/test-results/
           if-no-files-found: ignore
           retention-days: 14
       - name: Live BGG smoke test configuration check
