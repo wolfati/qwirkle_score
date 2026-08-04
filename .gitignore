@@ -9,3 +9,4 @@ server/target/
 *.log
 .env
 keystore.properties
+/server/bin/

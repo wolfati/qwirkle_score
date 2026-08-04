@@ -45,5 +45,5 @@ tasks.named('test') {
 }
 
 tasks.named('bootJar') {
-    archiveFileName = 'qwirklescore-server-1.0.0.jar'
+    archiveFileName = 'app.jar'
 }
