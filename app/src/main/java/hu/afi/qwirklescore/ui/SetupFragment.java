@@ -32,7 +32,7 @@ public class SetupFragment extends Fragment {
         adapter = new PlayerSetupAdapter(names); binding.playerList.setLayoutManager(new LinearLayoutManager(requireContext())); binding.playerList.setAdapter(adapter);
         binding.addPlayer.setOnClickListener(v -> add());
         binding.playerName.setOnEditorActionListener((v, action, e) -> { if (action == EditorInfo.IME_ACTION_DONE) { add(); return true; } return false; });
-        binding.back.setOnClickListener(v -> requireActivity().getSupportFragmentManager().popBackStack());
+        binding.back.setOnClickListener(v -> ((hu.afi.qwirklescore.MainActivity) requireActivity()).navigateBack());
         binding.start.setOnClickListener(v -> start());
         return binding.getRoot();
     }

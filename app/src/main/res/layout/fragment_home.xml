@@ -10,7 +10,8 @@
         <com.google.android.material.button.MaterialButton android:id="@+id/new_game" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/new_game" />
         <com.google.android.material.button.MaterialButton android:id="@+id/settings" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings" android:layout_marginStart="8dp" />
     </LinearLayout>
-    <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/no_games" android:textAppearance="@style/TextAppearance.Material3.BodyLarge" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/history" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/history" android:layout_marginTop="8dp" />
+    <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/no_active_games" android:textAppearance="@style/TextAppearance.Material3.BodyLarge" />
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/game_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingTop="8dp" android:paddingBottom="8dp" />
     <com.google.android.material.button.MaterialButton android:id="@+id/help" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:text="@string/help" />
 </LinearLayout>

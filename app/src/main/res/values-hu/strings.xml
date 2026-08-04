@@ -3,9 +3,11 @@
     <string name="app_name">Qwirkle Score</string>
     <string name="home_title">Játékok</string>
     <string name="new_game">Új játék</string>
+    <string name="history">Előzmények</string>
     <string name="settings">Fiók és szinkron</string>
     <string name="help">Súgó</string>
-    <string name="no_games">Még nincs játék. Indíts egyet, és hagyd a ceruzát a dobozban.</string>
+    <string name="no_active_games">Nincs folyamatban lévő játék. Indíts újat, vagy nyisd meg az Előzményeket.</string>
+    <string name="no_history">Még nincs befejezett játék.</string>
     <string name="active">Folyamatban</string>
     <string name="completed">Befejezve</string>
     <string name="players">Játékosok</string>
@@ -34,7 +36,19 @@
     <string name="winner">Győztes</string>
     <string name="tie">Holtverseny</string>
     <string name="points">pont</string>
-    <string name="score_types">Pontkomponensek</string>
+    <string name="score_types">Pontértékek előfordulása</string>
+    <string name="component_stats_explanation">Azt mutatja, hogy játékosonként hányszor rögzítették az egyes pontértékeket. Példa: a 2+3+3 egy darab 2-es és két darab 3-as előfordulás; ezek darabszámok, nem pontok.</string>
+    <string name="component_frequency_row">%1$d → %2$s</string>
+    <string name="named_frequency_row">%1$s → %2$s</string>
+    <string name="player_frequency">%1$s: %2$d</string>
+    <string name="finish_bonus_short">Befejezési bónusz</string>
+    <string name="recorded_scores">Rögzített pontok</string>
+    <string name="no_recorded_scores">Nincs rögzített pont.</string>
+    <string name="pass_log">%1$s · %2$s: Passz (0 pont)</string>
+    <string name="score_log_row">%1$s · %2$s: %3$s = %4$d</string>
+    <string name="bonus_score_log">%1$s · %2$s: %3$s + %4$s = %5$d</string>
+    <string name="finish_bonus_component">befejezési bónusz (+6)</string>
+    <string name="imported_total_log">%1$s: Importált végösszeg: %2$d pont</string>
     <string name="progress">Pontok alakulása</string>
     <string name="email">E-mail</string>
     <string name="password">Jelszó</string>

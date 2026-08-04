@@ -31,6 +31,18 @@ public class GameRepository {
         return games;
     }
 
+    public List<GameDetails> listActiveGames() {
+        List<GameDetails> games = dao.listActiveGames();
+        for (GameDetails game : games) game.sort();
+        return games;
+    }
+
+    public List<GameDetails> listCompletedGames() {
+        List<GameDetails> games = dao.listCompletedGames();
+        for (GameDetails game : games) game.sort();
+        return games;
+    }
+
     public GameDetails get(String id) {
         GameDetails details = dao.getGame(id);
         if (details != null) details.sort();
@@ -236,14 +248,18 @@ public class GameRepository {
         List<PlayerEntity> players = new ArrayList<>();
         if (array != null) for (int i = 0; i < array.length(); i++) {
             JSONObject p = array.getJSONObject(i);
-            PlayerEntity player = new PlayerEntity(UUID.randomUUID().toString(), gameId, p.optString("name", "Player " + (i + 1)), i);
-            players.add(player);
+            players.add(new PlayerEntity(UUID.randomUUID().toString(), gameId,
+                    p.optString("name", "Player " + (i + 1)), i));
+        }
+        dao.putPlayers(players);
+        if (array != null) for (int i = 0; i < array.length(); i++) {
+            JSONObject p = array.getJSONObject(i);
+            PlayerEntity player = players.get(i);
             String turnId = UUID.randomUUID().toString();
             dao.putTurn(new TurnEntity(turnId, gameId, player.id, 1, date + i));
             dao.putComponents(List.of(new ScoreComponentEntity(UUID.randomUUID().toString(), turnId,
                     p.optInt("score", 0), 0, "BGG_TOTAL")));
         }
-        dao.putPlayers(players);
         dao.putBggLink(new BggPlayLinkEntity(gameId, playId));
     }
 }

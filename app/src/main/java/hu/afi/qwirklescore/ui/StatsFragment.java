@@ -25,8 +25,12 @@ public class StatsFragment extends Fragment {
     public static StatsFragment newInstance(String id) { var f = new StatsFragment(); var b = new Bundle(); b.putString(GAME_ID, id); f.setArguments(b); return f; }
     @Nullable @Override public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle state) {
         binding = FragmentStatsBinding.inflate(inflater, container, false); game = new GameRepository(requireContext()).get(requireArguments().getString(GAME_ID));
-        binding.results.setText(GamePresentation.results(requireContext(), game)); binding.components.setText(GamePresentation.componentStats(game)); binding.chart.setSeries(GamePresentation.chartSeries(game));
-        binding.back.setOnClickListener(v -> requireActivity().getSupportFragmentManager().popBackStack()); binding.share.setOnClickListener(v -> share()); binding.bgg.setOnClickListener(v -> openBgg()); return binding.getRoot();
+        if (game == null) { ((hu.afi.qwirklescore.MainActivity) requireActivity()).showHome(); return binding.getRoot(); }
+        binding.results.setText(GamePresentation.results(requireContext(), game));
+        binding.components.setText(GamePresentation.componentStats(requireContext(), game));
+        binding.scoreLog.setText(GamePresentation.scoreLog(requireContext(), game));
+        binding.chart.setSeries(GamePresentation.chartSeries(game));
+        binding.back.setOnClickListener(v -> ((hu.afi.qwirklescore.MainActivity) requireActivity()).navigateBack()); binding.share.setOnClickListener(v -> share()); binding.bgg.setOnClickListener(v -> openBgg()); return binding.getRoot();
     }
     private void share() { Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, GamePresentation.share(requireContext(), game)); startActivity(Intent.createChooser(i, getString(R.string.share))); }
     private void openBgg() { String summary = GamePresentation.share(requireContext(), game); ClipboardManager cm = (ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE); cm.setPrimaryClip(ClipData.newPlainText("Qwirkle", summary)); Toast.makeText(requireContext(), R.string.copied_bgg, Toast.LENGTH_LONG).show(); startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://boardgamegeek.com/boardgame/25669/qwirkle"))); }

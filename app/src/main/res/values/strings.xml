@@ -3,9 +3,11 @@
     <string name="app_name">Qwirkle Score</string>
     <string name="home_title">Games</string>
     <string name="new_game">New game</string>
+    <string name="history">History</string>
     <string name="settings">Account &amp; sync</string>
     <string name="help">Help</string>
-    <string name="no_games">No games yet. Start one and leave the pencil in the box.</string>
+    <string name="no_active_games">No games in progress. Start a new game or open History.</string>
+    <string name="no_history">No completed games yet.</string>
     <string name="active">In progress</string>
     <string name="completed">Completed</string>
     <string name="players">Players</string>
@@ -34,7 +36,19 @@
     <string name="winner">Winner</string>
     <string name="tie">Tie</string>
     <string name="points">points</string>
-    <string name="score_types">Score components</string>
+    <string name="score_types">Score value frequency</string>
+    <string name="component_stats_explanation">How many times each score value was recorded for each player. Example: 2+3+3 counts one 2 and two 3s; these numbers are occurrences, not points.</string>
+    <string name="component_frequency_row">%1$d → %2$s</string>
+    <string name="named_frequency_row">%1$s → %2$s</string>
+    <string name="player_frequency">%1$s: %2$d</string>
+    <string name="finish_bonus_short">Finish bonus</string>
+    <string name="recorded_scores">Recorded scores</string>
+    <string name="no_recorded_scores">No recorded scores.</string>
+    <string name="pass_log">%1$s · %2$s: Pass (0 points)</string>
+    <string name="score_log_row">%1$s · %2$s: %3$s = %4$d</string>
+    <string name="bonus_score_log">%1$s · %2$s: %3$s + %4$s = %5$d</string>
+    <string name="finish_bonus_component">finish bonus (+6)</string>
+    <string name="imported_total_log">%1$s: Imported total: %2$d points</string>
     <string name="progress">Score progress</string>
     <string name="email">Email</string>
     <string name="password">Password</string>

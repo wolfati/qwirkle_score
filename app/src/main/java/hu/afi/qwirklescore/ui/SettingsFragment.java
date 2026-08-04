@@ -33,7 +33,7 @@ public class SettingsFragment extends Fragment {
         binding = FragmentSettingsBinding.inflate(inflater, container, false); tokens = new SecureTokenStore(requireContext()); prefs = requireContext().getSharedPreferences("settings", 0);
         binding.bggUsername.setText(prefs.getString("bggUsername", "")); binding.register.setOnClickListener(v -> auth(true)); binding.login.setOnClickListener(v -> auth(false));
         binding.logout.setOnClickListener(v -> logout()); binding.sync.setOnClickListener(v -> schedule()); binding.importBgg.setOnClickListener(v -> importBgg());
-        binding.poweredBgg.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://boardgamegeek.com")))); binding.back.setOnClickListener(v -> requireActivity().getSupportFragmentManager().popBackStack()); render(); return binding.getRoot();
+        binding.poweredBgg.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://boardgamegeek.com")))); binding.back.setOnClickListener(v -> ((hu.afi.qwirklescore.MainActivity) requireActivity()).navigateBack()); render(); return binding.getRoot();
     }
     private void render() { boolean signed = tokens.signedIn(); binding.status.setText(signed ? R.string.signed_in : R.string.signed_out); binding.logout.setEnabled(signed); binding.sync.setEnabled(signed); binding.importBgg.setEnabled(signed); }
     private void auth(boolean register) { String email = String.valueOf(binding.email.getText()).trim(); String password = String.valueOf(binding.password.getText()); binding.status.setText(R.string.working);

@@ -15,6 +15,12 @@ public interface GameDao {
     @Transaction @Query("SELECT * FROM games WHERE deleted = 0 ORDER BY CASE status WHEN 'ACTIVE' THEN 0 ELSE 1 END, updatedAt DESC")
     List<GameDetails> listGames();
 
+    @Transaction @Query("SELECT * FROM games WHERE deleted = 0 AND status = 'ACTIVE' ORDER BY updatedAt DESC")
+    List<GameDetails> listActiveGames();
+
+    @Transaction @Query("SELECT * FROM games WHERE deleted = 0 AND status = 'COMPLETED' ORDER BY updatedAt DESC")
+    List<GameDetails> listCompletedGames();
+
     @Transaction @Query("SELECT * FROM games WHERE id = :id LIMIT 1")
     GameDetails getGame(String id);
 

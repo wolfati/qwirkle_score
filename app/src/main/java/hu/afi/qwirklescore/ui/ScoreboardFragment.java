@@ -35,7 +35,7 @@ public class ScoreboardFragment extends Fragment {
     public static ScoreboardFragment newInstance(String id) { var f = new ScoreboardFragment(); var b = new Bundle(); b.putString(GAME_ID, id); f.setArguments(b); return f; }
     @Nullable @Override public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle state) {
         binding = FragmentScoreboardBinding.inflate(inflater, container, false); gameId = requireArguments().getString(GAME_ID); repository = new GameRepository(requireContext());
-        binding.back.setOnClickListener(v -> requireActivity().getSupportFragmentManager().popBackStack());
+        binding.back.setOnClickListener(v -> ((MainActivity) requireActivity()).navigateBack());
         binding.stats.setOnClickListener(v -> ((MainActivity) requireActivity()).showStats(gameId));
         binding.share.setOnClickListener(v -> share()); refresh(); return binding.getRoot();
     }

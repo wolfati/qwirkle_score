@@ -25,6 +25,7 @@ public class HomeFragment extends Fragment {
         repository = new GameRepository(requireContext());
         binding.gameList.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.newGame.setOnClickListener(v -> ((MainActivity) requireActivity()).showSetup());
+        binding.history.setOnClickListener(v -> ((MainActivity) requireActivity()).showHistory());
         binding.settings.setOnClickListener(v -> ((MainActivity) requireActivity()).showSettings());
         binding.help.setOnClickListener(v -> new AlertDialog.Builder(requireContext()).setTitle(R.string.help)
                 .setMessage(R.string.help_text).setPositiveButton(android.R.string.ok, null).show());
@@ -32,11 +33,10 @@ public class HomeFragment extends Fragment {
     }
     @Override public void onResume() { super.onResume(); refresh(); }
     private void refresh() {
-        var games = repository.listGames();
+        var games = repository.listActiveGames();
         GameAdapter adapter = new GameAdapter(new GameAdapter.Listener() {
             @Override public void onOpen(GameDetails game) {
-                if (GameRepository.ACTIVE.equals(game.game.status)) ((MainActivity) requireActivity()).showGame(game.game.id);
-                else ((MainActivity) requireActivity()).showStats(game.game.id);
+                ((MainActivity) requireActivity()).showGame(game.game.id);
             }
             @Override public void onDelete(GameDetails game) {
                 new AlertDialog.Builder(requireContext()).setMessage(R.string.delete_question)

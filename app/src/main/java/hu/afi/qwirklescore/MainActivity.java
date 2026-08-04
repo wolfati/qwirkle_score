@@ -4,9 +4,11 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import hu.afi.qwirklescore.ui.GameFragment;
 import hu.afi.qwirklescore.ui.HomeFragment;
+import hu.afi.qwirklescore.ui.HistoryFragment;
 import hu.afi.qwirklescore.ui.ScoreboardFragment;
 import hu.afi.qwirklescore.ui.SettingsFragment;
 import hu.afi.qwirklescore.ui.SetupFragment;
@@ -21,10 +23,20 @@ public class MainActivity extends AppCompatActivity {
         var tx = getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, fragment);
         if (backStack) tx.addToBackStack(null); tx.commit();
     }
-    public void showHome() { getSupportFragmentManager().popBackStack(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE); show(new HomeFragment(), false); }
+    public void showHome() {
+        FragmentManager manager = getSupportFragmentManager();
+        manager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        if (!(manager.findFragmentById(R.id.fragment_container) instanceof HomeFragment)) show(new HomeFragment(), false);
+    }
     public void showSetup() { show(new SetupFragment(), true); }
     public void showGame(String id) { show(GameFragment.newInstance(id), true); }
     public void showScoreboard(String id) { show(ScoreboardFragment.newInstance(id), true); }
     public void showStats(String id) { show(StatsFragment.newInstance(id), true); }
+    public void showHistory() { show(new HistoryFragment(), true); }
+    public void showCompletedStats(String id) {
+        getSupportFragmentManager().popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        show(StatsFragment.newInstance(id), true);
+    }
+    public void navigateBack() { getOnBackPressedDispatcher().onBackPressed(); }
     public void showSettings() { show(new SettingsFragment(), true); }
 }

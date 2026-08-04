@@ -42,10 +42,10 @@ public class GameFragment extends Fragment {
     }
     private void refresh() {
         game = repository.get(gameId); if (game == null) { ((MainActivity) requireActivity()).showHome(); return; }
-        if (!GameRepository.ACTIVE.equals(game.game.status)) { ((MainActivity) requireActivity()).showStats(gameId); return; }
+        if (!GameRepository.ACTIVE.equals(game.game.status)) { ((MainActivity) requireActivity()).showCompletedStats(gameId); return; }
         binding.round.setText(getString(R.string.round_format, game.game.roundNumber));
         binding.player.setText(game.players.get(game.game.currentPlayerIndex).name); renderPending();
     }
     private void renderPending() { binding.expression.setText(ScoreRules.expression(pending)); binding.score.setText(String.valueOf(ScoreRules.total(pending))); binding.undo.setEnabled(!pending.isEmpty()); }
-    private void save(boolean finish) { repository.addTurn(gameId, new ArrayList<>(pending), finish); pending.clear(); if (finish) ((MainActivity) requireActivity()).showStats(gameId); else refresh(); }
+    private void save(boolean finish) { repository.addTurn(gameId, new ArrayList<>(pending), finish); pending.clear(); if (finish) ((MainActivity) requireActivity()).showCompletedStats(gameId); else refresh(); }
 }
