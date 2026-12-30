@@ -14,7 +14,8 @@ import hu.afi.qwirklescore.R;
 
 public class PlayerSetupAdapter extends RecyclerView.Adapter<PlayerSetupAdapter.Holder> {
     private final List<String> names;
-    public PlayerSetupAdapter(List<String> names) { this.names = names; }
+    private final Runnable onRemoved;
+    public PlayerSetupAdapter(List<String> names, Runnable onRemoved) { this.names = names; this.onRemoved = onRemoved; }
     @NonNull @Override public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         return new Holder(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_player, parent, false));
     }
@@ -23,7 +24,7 @@ public class PlayerSetupAdapter extends RecyclerView.Adapter<PlayerSetupAdapter.
         h.up.setEnabled(position > 0); h.down.setEnabled(position < names.size() - 1);
         h.up.setOnClickListener(v -> move(h.getBindingAdapterPosition(), -1));
         h.down.setOnClickListener(v -> move(h.getBindingAdapterPosition(), 1));
-        h.remove.setOnClickListener(v -> { int p = h.getBindingAdapterPosition(); if (p >= 0) { names.remove(p); notifyDataSetChanged(); } });
+        h.remove.setOnClickListener(v -> { int p = h.getBindingAdapterPosition(); if (p >= 0) { names.remove(p); notifyDataSetChanged(); onRemoved.run(); } });
     }
     private void move(int from, int delta) {
         if (from < 0) return; int to = from + delta; if (to < 0 || to >= names.size()) return;

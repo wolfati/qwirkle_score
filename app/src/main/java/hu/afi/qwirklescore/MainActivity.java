@@ -1,6 +1,7 @@
 package hu.afi.qwirklescore;
 
 import android.os.Bundle;
+import android.view.WindowManager;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
@@ -18,6 +19,7 @@ import hu.afi.qwirklescore.ui.SystemBarInsets;
 public class MainActivity extends AppCompatActivity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state); setContentView(R.layout.activity_main);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         SystemBarInsets.apply(findViewById(R.id.fragment_container));
         if (state == null) show(new HomeFragment(), false);
     }

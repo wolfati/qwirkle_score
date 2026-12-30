@@ -14,7 +14,7 @@
     <string name="player_name">Játékos neve</string>
     <string name="add">Hozzáadás</string>
     <string name="start_game">Játék indítása</string>
-    <string name="setup_hint">Adj hozzá 2–6 játékost. A hagyományos Qwirkle 2–4 fős; az 5–6 fős mód háziszabályhoz használható.</string>
+    <string name="setup_hint">Válaszd ki a létszámot, majd add hozzá az összes játékost. A hagyományos Qwirkle 2–4 fős; az 5–6 fős mód háziszabályhoz használható.</string>
     <string name="current_player">Aktuális játékos</string>
     <string name="round_format">%1$d. kör</string>
     <string name="undo">Visszavonás</string>
@@ -77,4 +77,6 @@
     <string name="show_last_scores">Utolsó pontok mutatása</string>
     <string name="step_back">Vissza egy kört (javítás)</string>
     <string name="last_score_row">%1$s: utolsó %2$s · összesen %3$d</string>
+    <string name="player_count">Hányan játszotok?</string>
+    <string name="start_game_count">Játék indítása (%1$d/%2$d)</string>
 </resources>
