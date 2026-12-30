@@ -36,6 +36,7 @@ public interface GameDao {
     @Upsert void putBggLink(BggPlayLinkEntity link);
 
     @Query("DELETE FROM score_components WHERE turnId = :turnId") void deleteComponents(String turnId);
+    @Query("DELETE FROM turns WHERE id = :turnId") void deleteTurn(String turnId);
     @Query("DELETE FROM players WHERE gameId = :gameId") void deletePlayersForGame(String gameId);
     @Query("DELETE FROM turns WHERE gameId = :gameId") void deleteTurnsForGame(String gameId);
     @Query("DELETE FROM sync_operations WHERE gameId = :gameId") void clearOperations(String gameId);

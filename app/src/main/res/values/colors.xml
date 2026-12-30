@@ -8,4 +8,5 @@
     <color name="tile_yellow">#F9A825</color>
     <color name="surface_light">#FFFDF8</color>
     <color name="surface_dark">#15130F</color>
+    <color name="background_scrim">#CCFFFDF8</color>
 </resources>

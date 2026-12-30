@@ -13,10 +13,12 @@ import hu.afi.qwirklescore.ui.ScoreboardFragment;
 import hu.afi.qwirklescore.ui.SettingsFragment;
 import hu.afi.qwirklescore.ui.SetupFragment;
 import hu.afi.qwirklescore.ui.StatsFragment;
+import hu.afi.qwirklescore.ui.SystemBarInsets;
 
 public class MainActivity extends AppCompatActivity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state); setContentView(R.layout.activity_main);
+        SystemBarInsets.apply(findViewById(R.id.fragment_container));
         if (state == null) show(new HomeFragment(), false);
     }
     private void show(Fragment fragment, boolean backStack) {

@@ -74,4 +74,7 @@
     <string name="total">Összesen</string>
     <string name="game_share_title">Qwirkle Score eredmény</string>
     <string name="imported_count">Importálva: %1$d</string>
+    <string name="show_last_scores">Utolsó pontok mutatása</string>
+    <string name="step_back">Vissza egy kört (javítás)</string>
+    <string name="last_score_row">%1$s: utolsó %2$s · összesen %3$d</string>
 </resources>

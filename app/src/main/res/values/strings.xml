@@ -74,4 +74,7 @@
     <string name="total">Total</string>
     <string name="game_share_title">Qwirkle Score result</string>
     <string name="imported_count">Imported: %1$d</string>
+    <string name="show_last_scores">Show last scores</string>
+    <string name="step_back">Step back one turn (fix)</string>
+    <string name="last_score_row">%1$s: last %2$s · total %3$d</string>
 </resources>

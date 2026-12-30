@@ -122,6 +122,33 @@ public class GameRepository {
         touch(gameId);
     }
 
+    /**
+     * Visszaveszi az utolsó kört, és a játékost újra soron következővé teszi.
+     * A visszaadott értékek a törölt kör pontkomponensei; null, ha nincs mit visszavenni.
+     */
+    public List<Integer> undoLastTurn(String gameId) {
+        return db.runInTransaction(() -> {
+            GameDetails details = get(gameId);
+            if (details == null || !ACTIVE.equals(details.game.status) || details.turns.isEmpty()) return null;
+            TurnWithComponents last = details.turns.get(details.turns.size() - 1);
+            List<Integer> values = new ArrayList<>();
+            for (ScoreComponentEntity component : last.components) {
+                if ("LINE".equals(component.kind) && component.value != 0) values.add(component.value);
+            }
+            for (int i = 0; i < details.players.size(); i++) {
+                if (details.players.get(i).id.equals(last.turn.playerId)) details.game.currentPlayerIndex = i;
+            }
+            details.game.roundNumber = last.turn.roundNumber;
+            details.game.updatedAt = System.currentTimeMillis();
+            details.game.dirty = true;
+            dao.deleteComponents(last.turn.id);
+            dao.deleteTurn(last.turn.id);
+            dao.putGame(details.game);
+            queue(gameId, "UPSERT");
+            return values;
+        });
+    }
+
     public void deleteGame(String gameId) {
         GameDetails details = get(gameId);
         if (details == null) return;

@@ -45,6 +45,12 @@ public class GameRepositoryTest {
         repository.deleteGame(completedId);
         assertTrue(repository.listCompletedGames().isEmpty());
     }
+    @Test public void undoLastTurnRestoresPlayerAndRound() {
+        String id=repository.createGame(List.of("A","B")); assertNull(repository.undoLastTurn(id));
+        repository.addTurn(id,new ArrayList<>(List.of(2)),false); repository.addTurn(id,new ArrayList<>(List.of(3,4)),false);
+        assertEquals(List.of(3,4),repository.undoLastTurn(id)); GameDetails game=repository.get(id);
+        assertEquals(1,game.turns.size()); assertEquals(1,game.game.currentPlayerIndex); assertEquals(1,game.game.roundNumber);
+    }
     @Test public void completedGamesAreNewestFirst() {
         String olderId=repository.createGame(List.of("Older A", "Older B"));
         repository.addTurn(olderId,new ArrayList<>(List.of(1)),true);

@@ -19,6 +19,11 @@
             <com.google.android.material.button.MaterialButton android:id="@+id/pass" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/pass" android:layout_marginStart="8dp" />
             <com.google.android.material.button.MaterialButton android:id="@+id/confirm" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/confirm" android:layout_marginStart="8dp" />
         </LinearLayout>
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/show_last_scores" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/show_last_scores" />
+        <LinearLayout android:id="@+id/last_scores_panel" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView android:id="@+id/last_scores" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Material3.TitleMedium" android:lineSpacingExtra="4dp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/step_back" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/step_back" />
+        </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="16dp">
             <com.google.android.material.button.MaterialButton android:id="@+id/home" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/back" />
             <com.google.android.material.button.MaterialButton android:id="@+id/scoreboard" style="@style/Widget.Material3.Button.TextButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/scoreboard" />

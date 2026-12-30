@@ -12,11 +12,14 @@ import androidx.fragment.app.Fragment;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.StringJoiner;
 
 import hu.afi.qwirklescore.MainActivity;
 import hu.afi.qwirklescore.R;
 import hu.afi.qwirklescore.data.GameDetails;
 import hu.afi.qwirklescore.data.GameRepository;
+import hu.afi.qwirklescore.data.PlayerEntity;
+import hu.afi.qwirklescore.data.TurnWithComponents;
 import hu.afi.qwirklescore.databinding.FragmentGameBinding;
 import hu.afi.qwirklescore.scoring.ScoreRules;
 
@@ -38,13 +41,28 @@ public class GameFragment extends Fragment {
                 .setNegativeButton(R.string.cancel, null).setPositiveButton(R.string.finish_bonus, (d, w) -> save(true)).show());
         binding.home.setOnClickListener(v -> ((MainActivity) requireActivity()).showHome());
         binding.scoreboard.setOnClickListener(v -> ((MainActivity) requireActivity()).showScoreboard(gameId));
+        var prefs = requireContext().getSharedPreferences("settings", 0);
+        binding.showLastScores.setChecked(prefs.getBoolean("showLastScores", false));
+        binding.showLastScores.setOnCheckedChangeListener((v, checked) -> { prefs.edit().putBoolean("showLastScores", checked).apply(); renderLastScores(); });
+        binding.stepBack.setOnClickListener(v -> { List<Integer> undone = repository.undoLastTurn(gameId); if (undone == null) return; pending.clear(); pending.addAll(undone); refresh(); });
         refresh(); return binding.getRoot();
     }
     private void refresh() {
         game = repository.get(gameId); if (game == null) { ((MainActivity) requireActivity()).showHome(); return; }
         if (!GameRepository.ACTIVE.equals(game.game.status)) { ((MainActivity) requireActivity()).showCompletedStats(gameId); return; }
         binding.round.setText(getString(R.string.round_format, game.game.roundNumber));
-        binding.player.setText(game.players.get(game.game.currentPlayerIndex).name); renderPending();
+        binding.player.setText(game.players.get(game.game.currentPlayerIndex).name); renderPending(); renderLastScores();
+    }
+    private void renderLastScores() {
+        binding.lastScoresPanel.setVisibility(binding.showLastScores.isChecked() ? View.VISIBLE : View.GONE);
+        StringJoiner rows = new StringJoiner("\n");
+        for (PlayerEntity player : game.players) {
+            String last = "—";
+            for (TurnWithComponents turn : game.turns) if (turn.turn.playerId.equals(player.id)) last = String.valueOf(turn.total());
+            rows.add(getString(R.string.last_score_row, player.name, last, game.totalFor(player.id)));
+        }
+        binding.lastScores.setText(rows.toString());
+        binding.stepBack.setEnabled(!game.turns.isEmpty());
     }
     private void renderPending() { binding.expression.setText(ScoreRules.expression(pending)); binding.score.setText(String.valueOf(ScoreRules.total(pending))); binding.undo.setEnabled(!pending.isEmpty()); }
     private void save(boolean finish) { repository.addTurn(gameId, new ArrayList<>(pending), finish); pending.clear(); if (finish) ((MainActivity) requireActivity()).showCompletedStats(gameId); else refresh(); }
